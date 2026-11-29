@@ -1,0 +1,109 @@
+---
+import { getCrewData } from '../lib/sanity';
+const crewData = await getCrewData();
+const { general } = crewData;
+---
+
+<section class="relative overflow-hidden bg-black pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10 lg:pb-14">
+  <!-- Ambient Navy & Electric Cyan Glow -->
+  <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-16 right-1/4 w-[480px] h-[480px] bg-[#00d4ff]/12 blur-[150px] rounded-full"></div>
+    <div class="absolute bottom-0 left-10 w-[420px] h-[420px] bg-[#0f2342]/60 blur-[130px] rounded-full"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left Column: Copy -->
+      <div class="lg:col-span-7 text-left sm:text-center lg:text-left">
+        <!-- Mobile Logo -->
+        <div class="block sm:hidden w-48 mb-5">
+          <img
+            src="/images/pioneers-logo-white.png"
+            alt="PIONEERS Run Crew Logo"
+            class="w-full h-auto object-contain drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Location & Est Badge -->
+        <div class="flex items-center justify-start sm:justify-center lg:justify-start gap-2.5 mb-3 sm:mb-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-neutral-200 bg-[#0b1a33] border border-[#17335e] backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse"></span>
+            Est. {general.foundedYear} &bull; {general.location}
+          </span>
+        </div>
+
+        <!-- Headline & Desktop Logo -->
+        <div class="flex items-center justify-start sm:justify-center lg:justify-start gap-5 sm:gap-7 mb-4 sm:mb-5">
+          <div class="hidden sm:block shrink-0">
+            <img
+              src="/images/pioneers-logo-navy.jpg"
+              alt="PIONEERS Run Crew Badge"
+              class="w-28 sm:w-32 md:w-36 lg:w-40 h-auto rounded-3xl border border-[#17335e] object-contain shadow-2xl shadow-[#00d4ff]/10"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-wide uppercase leading-[0.92] text-left">
+            <span class="block whitespace-nowrap">EXPLORE.</span>
+            <span class="block whitespace-nowrap">MOTIVATE.</span>
+            <span class="block whitespace-nowrap text-[#00d4ff] drop-shadow-[0_2px_24px_rgba(0,212,255,0.3)]">
+              INSPIRE.
+            </span>
+          </h1>
+        </div>
+
+        <p class="text-base sm:text-lg text-neutral-200 max-w-xl leading-relaxed font-normal sm:mx-auto lg:mx-0">
+          Boston’s first Black and Brown-led running community. Built on <span class="text-[#00d4ff] font-bold">all faces, all paces</span> — centering community connectedness across Boston’s neighborhoods.
+        </p>
+      </div>
+
+      <!-- Right Column: CTAs & Weekly Crew Run Card -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center gap-5">
+        <div class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+          <a
+            href="/events"
+            class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-black bg-[#00d4ff] hover:bg-[#38bdf8] rounded-2xl shadow-xl shadow-[#00d4ff]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center"
+          >
+            <span>Weekly Crew Runs</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a
+            href="/about"
+            class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0b1a33]/80 hover:bg-[#0f2342] border border-[#17335e] rounded-2xl backdrop-blur-md transition-all text-center"
+          >
+            <span>Our Story</span>
+          </a>
+        </div>
+
+        <!-- Weekly Crew Run Info Card -->
+        <div class="w-full max-w-md bg-[#0b1a33]/60 border border-[#17335e] rounded-3xl p-5 sm:p-6 backdrop-blur-md shadow-2xl space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[11px] uppercase tracking-widest text-neutral-200 font-black flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#00d4ff]"></span>
+              {general.weeklyRunDay}
+            </div>
+            <span class="text-xs font-bold text-[#38bdf8]">{general.weeklyRunTime}</span>
+          </div>
+
+          <div class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wide leading-none">
+            Weekly Crew Run
+          </div>
+
+          <p class="text-xs text-neutral-300 leading-relaxed">
+            {general.weeklyRunLocation}
+          </p>
+
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-neutral-300">
+            <span>{general.weeklyRunDistances}</span>
+            <a href="/contact" class="font-bold text-[#00d4ff] hover:underline shrink-0 ml-2">Meetup Info &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

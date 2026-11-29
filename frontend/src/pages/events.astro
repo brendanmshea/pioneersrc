@@ -1,0 +1,205 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCrewData } from "../lib/sanity";
+
+const crewData = await getCrewData();
+const { general, events } = crewData;
+
+const categories = [
+  "All",
+  "Weekly Run",
+  "Signature Race",
+  "Seasonal Series",
+  "Community",
+];
+function toSlug(val: string) {
+  return (val || "community")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-");
+}
+---
+
+<Layout
+  title={`Events & Weekly Runs — ${general.name}`}
+  description="Weekly Wednesday 6:30 PM runs, Dear Summer Tour, PRC Anniversary 10K & Half, and 26.TRUE Marathon with PIONEERS Run Crew."
+>
+  <!-- Hero -->
+  <section class="relative py-14 sm:py-20 bg-black border-b border-neutral-900 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <div class="absolute top-0 right-1/4 w-[480px] h-[340px] bg-[#00d4ff]/12 blur-[150px] rounded-full"></div>
+      <div class="absolute bottom-0 left-10 w-[400px] h-[300px] bg-[#0b1a33]/80 blur-[140px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]">
+          Weekly Miles & <span class="text-[#00d4ff]">Signature Events</span>
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+          Learn about our Wednesday Crew Runs and other upcoming events.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Events List -->
+  <section class="py-16 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Category Filters -->
+      <div
+        class="flex flex-wrap items-center gap-2 mb-12"
+        id="events-filter-bar"
+      >
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`event-filter-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+              idx === 0
+                ? "bg-[#00d4ff] text-black shadow-md shadow-[#00d4ff]/20"
+                : "bg-[#0b1a33]/50 text-neutral-300 hover:text-white border border-[#17335e]"
+            }`}
+            data-category={cat === "All" ? "all" : toSlug(cat)}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Event Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="events-grid">
+        {(events || []).map((ev) => {
+          const isExternal = ev.ctaUrl?.startsWith("http");
+          const catSlug = toSlug(ev.category);
+
+          return (
+            <article
+              class="event-card group rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] hover:border-[#00d4ff]/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-2xl"
+              data-category={catSlug}
+            >
+              <div>
+                {ev.image && (
+                  <div class="aspect-[16/9] overflow-hidden bg-neutral-950 border-b border-[#17335e]/70 relative">
+                    <img
+                      src={ev.image}
+                      alt={ev.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div class="absolute top-4 left-4">
+                      <span class="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-black/85 text-[#00d4ff] border border-[#17335e] backdrop-blur-md">
+                        {ev.category}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <div class="p-6 sm:p-8 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#38bdf8]">
+                    <span>{ev.scheduleLabel}</span>
+                    <span class="text-neutral-400">{ev.location}</span>
+                  </div>
+
+                  <h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide group-hover:text-[#00d4ff] transition-colors">
+                    {ev.title}
+                  </h2>
+
+                  <p class="text-sm text-neutral-300 leading-relaxed">
+                    {ev.description}
+                  </p>
+
+                  {ev.highlights && ev.highlights.length > 0 && (
+                    <div class="flex flex-wrap gap-2 pt-2">
+                      {ev.highlights.map((h) => (
+                        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-black/70 border border-neutral-800 text-neutral-200">
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
+                <a
+                  href={ev.ctaUrl || "/contact"}
+                  {...(isExternal
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black transition-all"
+                >
+                  <span>{ev.ctaLabel || "Learn More"}</span>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  function setupEventFilters() {
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>(".event-filter-btn");
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(".event-card"),
+    );
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selected = btn.getAttribute("data-category");
+
+        buttons.forEach((b) => {
+          b.classList.remove(
+            "bg-[#00d4ff]",
+            "text-black",
+            "shadow-md",
+            "shadow-[#00d4ff]/20",
+          );
+          b.classList.add(
+            "bg-[#0b1a33]/50",
+            "text-neutral-300",
+            "border",
+            "border-[#17335e]",
+          );
+        });
+        btn.classList.remove(
+          "bg-[#0b1a33]/50",
+          "text-neutral-300",
+          "border",
+          "border-[#17335e]",
+        );
+        btn.classList.add(
+          "bg-[#00d4ff]",
+          "text-black",
+          "shadow-md",
+          "shadow-[#00d4ff]/20",
+        );
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.style.display =
+            selected === "all" || cat === selected ? "" : "none";
+        });
+      });
+    });
+  }
+
+  setupEventFilters();
+  document.addEventListener("astro:page-load", setupEventFilters);
+</script>

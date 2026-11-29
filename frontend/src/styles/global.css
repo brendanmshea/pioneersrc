@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Brand Palette: Black + Deep Navy + Electric Cyan */
+  --color-cyan-electric: #00d4ff;
+  --color-cyan-sky: #38bdf8;
+  --color-navy-deep: #0b1a33;
+  --color-navy-card: #0f2342;
+  --color-navy-border: #17335e;
+  --color-dark: #000000;
+
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #fafafa;
+  --color-neutral-300: #f0f0f0;
+  --color-neutral-400: #d4d4d4;
+}
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+h1, h2, .font-title {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+/* Markdown formatting in FAQ / rich answers */
+.prose-crew {
+  color: var(--color-neutral-300, #f0f0f0);
+}
+.prose-crew p {
+  margin-bottom: 0.75rem;
+}
+.prose-crew p:last-child {
+  margin-bottom: 0;
+}
+.prose-crew ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.prose-crew ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.prose-crew li {
+  padding-left: 0.25rem;
+}
+.prose-crew li::marker {
+  color: #00d4ff;
+}
+.prose-crew strong, .prose-crew b {
+  color: #ffffff;
+  font-weight: 700;
+}
+.prose-crew a {
+  color: #00d4ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.prose-crew a:hover {
+  color: #38bdf8;
+}
+.prose-crew code {
+  background-color: #0b1a33;
+  color: #38bdf8;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  font-size: 0.85em;
+  font-family: monospace;
+}

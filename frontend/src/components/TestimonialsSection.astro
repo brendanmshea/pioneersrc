@@ -1,0 +1,40 @@
+---
+import { getCrewData } from '../lib/sanity';
+const crewData = await getCrewData();
+const { testimonials } = crewData;
+---
+
+<section class="relative py-10 sm:py-14 lg:py-16 bg-black overflow-hidden border-t border-neutral-900">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <h2 class="text-xs font-black uppercase tracking-widest text-[#00d4ff] mb-3">
+        Community Connectedness
+      </h2>
+      <p class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
+        Voices From The Crew
+      </p>
+      <p class="text-sm text-neutral-400 mt-3 max-w-lg mx-auto">
+        Stories from runners, walkers, and leaders across Boston.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      {(testimonials || []).map((t) => (
+        <div class="bg-[#0b1a33]/40 border border-[#17335e] rounded-3xl p-8 flex flex-col justify-between backdrop-blur-md hover:border-[#00d4ff]/50 transition-colors shadow-xl">
+          <div class="mb-6">
+            <svg class="w-8 h-8 text-[#00d4ff] mb-4 opacity-80" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+            </svg>
+            <p class="text-sm sm:text-base text-neutral-200 leading-relaxed font-normal">
+              &ldquo;{t.quote}&rdquo;
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs font-black uppercase text-white tracking-wider">{t.author}</span>
+            <span class="text-[11px] font-bold uppercase text-[#38bdf8] tracking-wide">{t.role}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

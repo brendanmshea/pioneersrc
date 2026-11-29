@@ -1,0 +1,99 @@
+---
+import { getCrewData } from "../lib/sanity";
+const crewData = await getCrewData();
+const { general } = crewData;
+---
+
+<section class="relative py-12 sm:py-16 lg:py-20 bg-black border-t border-neutral-900 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="absolute top-1/2 left-0 -translate-y-1/2 w-[500px] h-[350px] bg-[#0b1a33]/70 blur-[140px] rounded-full"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left: Weekly Run Copy -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest bg-[#0b1a33] border border-[#17335e] text-[#00d4ff]">
+          {general.weeklyRunDay} &bull; {general.weeklyRunTime}
+        </div>
+
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-white uppercase tracking-wide leading-[0.95]">
+          Pull Up. Move Together.{" "}
+          <span class="text-[#00d4ff]">No One Left Behind.</span>
+        </h2>
+
+        <p class="text-sm sm:text-base text-neutral-300 leading-relaxed">
+          Every Wednesday night, PIONEERS Run Crew meets in Boston to build
+          community connectedness over pace or speed. Whether you’re walking
+          your first mile or training for 26.2, you're welcome here.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a
+            href="/events"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black shadow-lg shadow-[#00d4ff]/20 transition-all"
+          >
+            <span>View Full Events Calendar</span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
+          </a>
+          <a
+            href="/contact"
+            class="text-xs font-bold uppercase tracking-wider text-[#38bdf8] hover:text-white transition-colors"
+          >
+            First-Timer Info &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: PYNRS & Community Feature Card -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden bg-[#0b1a33]/60 border border-[#17335e] p-6 sm:p-8 shadow-2xl">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-neutral-800">
+            <img
+              src="/images/photos/web/562A6072.jpg"
+              alt="PIONEERS Run Crew Wednesday night meetup"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-widest text-[#00d4ff]">
+                Culture &bull; Streetwear &bull; Gear
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl text-white uppercase mt-1">
+                Shop PIONEERS × PYNRS
+              </h3>
+              <p class="text-xs sm:text-sm text-neutral-300 mt-1 max-w-md">
+                Born from PIONEERS Run Crew, PYNRS brings Black-owned
+                performance running gear rooted in streetwear culture.
+              </p>
+            </div>
+            <a
+              href={general.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-white text-black hover:bg-[#00d4ff] transition-colors"
+            >
+              <span>Visit Store</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

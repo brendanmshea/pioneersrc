@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCrewData } from '../lib/sanity';
+
+const crewData = await getCrewData();
+const { general, milestones } = crewData;
+
+const coreValues = [
+  {
+    title: 'Explore',
+    desc: 'Running through Boston’s Black and Brown neighborhoods—Dorchester, Roxbury, Mattapan, and Jamaica Plain—to celebrate local history, parks, and community spaces.',
+  },
+  {
+    title: 'Motivate',
+    desc: 'Creating supportive accountability where walkers, first-time runners, and experienced marathoners push forward together at every pace.',
+  },
+  {
+    title: 'Inspire',
+    desc: 'Expanding representation in distance running, cultivating emerging community leaders through the Crewzer Cohort, and welcoming the next generation.',
+  },
+];
+---
+
+<Layout
+  title={`About & History — ${general.name}`}
+  description="Founded in 2017, PIONEERS Run Crew is Boston's first Black and Brown-led running community built on Explore, Motivate, and Inspire."
+>
+  <!-- Mission Statement Callout -->
+  <section class="py-16 sm:py-20 bg-[#0b1a33]/40 border-b border-[#17335e]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-block w-12 h-1 bg-[#00d4ff] mb-6"></div>
+      <blockquote class="font-display text-3xl sm:text-4xl lg:text-5xl text-white tracking-wide leading-tight mb-6 uppercase">
+        &ldquo;Making running equitable, accessible, and joyful so every runner feels seen and heard.&rdquo;
+      </blockquote>
+      <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+        PIONEERS Run Crew &bull; Founded {general.foundedYear} in Boston, MA
+      </div>
+    </div>
+  </section>
+
+  <!-- Origin Story & Photo -->
+  <section class="py-16 sm:py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+        <div class="lg:col-span-6 space-y-6 text-neutral-300 text-sm sm:text-base leading-relaxed">
+          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+            Who We Are
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
+            Community Connectedness Over Pace
+          </h1>
+          <p>
+            Founded in <strong class="text-white">2017</strong> by <strong class="text-white">Sidney Baptista</strong>, <strong class="text-white">PIONEERS Run Crew</strong> is Boston’s first Black and Brown-led running community. What began as a small group gathering to reclaim space in running has grown into a movement welcoming hundreds of runners and walkers across Greater Boston.
+          </p>
+          <p>
+            Rather than centering speed or exclusivity, PIONEERS puts <strong class="text-[#00d4ff]">community connectedness</strong> first. Every Wednesday night at 6:30 PM, the crew offers 1-, 3-, and 5-mile options so anyone—regardless of fitness background—can show up, move through Boston’s historically Black neighborhoods, and build lasting relationships.
+          </p>
+          <p>
+            From those roots, PIONEERS also sparked <strong class="text-white">PYNRS</strong> (launched in 2020), a performance running apparel brand rooted in streetwear culture, and <strong class="text-white">26.TRUE</strong>, Boston’s untimed community marathon and half marathon.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a
+              href="/leadership"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black transition-all"
+            >
+              <span>Meet Our Leadership</span>
+              <span>&rarr;</span>
+            </a>
+            <a
+              href={general.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#0b1a33] hover:bg-[#0f2342] border border-[#17335e] text-white transition-all"
+            >
+              <span>PYNRS × PIONEERS Story ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden bg-[#0b1a33]/50 border border-[#17335e] p-4">
+            <img
+              src="/images/photos/web/562A6072.jpg"
+              alt="PIONEERS Run Crew Community Gathering"
+              class="w-full h-auto object-cover rounded-2xl"
+            />
+            <div class="p-4 text-center">
+              <span class="text-xs font-black uppercase tracking-wider text-[#00d4ff]">
+                PIONEERS Run Crew &bull; Est. {general.foundedYear}
+              </span>
+              <p class="text-xs text-neutral-300 mt-1">
+                900+ community members &bull; Based in Dorchester, Boston
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Core Pillars -->
+      <div class="mb-20 pt-12 border-t border-neutral-900">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff] mb-2">
+            Our Foundation
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
+            Explore. Motivate. Inspire.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {coreValues.map((val, idx) => (
+            <div class="rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] p-7 space-y-3">
+              <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+                0{idx + 1}
+              </div>
+              <h3 class="font-display text-3xl text-white uppercase tracking-wide">{val.title}</h3>
+              <p class="text-sm text-neutral-300 leading-relaxed">{val.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="max-w-4xl mx-auto pt-12 border-t border-neutral-900">
+        <div class="text-center mb-14">
+          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff] mb-2">
+            Crew Milestones
+          </div>
+          <h2 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
+            Built By The Community Since 2017
+          </h2>
+        </div>
+
+        <div class="space-y-10">
+          {(milestones || []).map((m) => (
+            <div class="relative pl-8 sm:pl-12 border-l-2 border-[#00d4ff]/40 group">
+              <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-black border-2 border-[#00d4ff] group-hover:bg-[#00d4ff] transition-colors"></div>
+
+              <div class="flex flex-wrap items-baseline gap-3 mb-1">
+                <span class="font-display text-2xl sm:text-3xl text-[#00d4ff]">{m.year}</span>
+                <span class="text-xs font-bold text-neutral-400 font-mono">{m.date}</span>
+              </div>
+
+              <div class="text-sm font-black text-white uppercase tracking-wider mb-2">
+                {m.stats}
+              </div>
+
+              <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                {m.highlight}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,49 @@
+---
+import { getCrewData } from '../lib/sanity';
+import { renderMarkdown } from '../lib/markdown';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const crewData = await getCrewData();
+const allFaqs = crewData.faqs || [];
+const faqs = limit ? allFaqs.filter((f) => f.showOnHome).slice(0, limit) : allFaqs;
+---
+
+<section class="relative py-12 sm:py-16 bg-black border-t border-neutral-900">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff] mb-2">
+        New Runner Guide
+      </div>
+      <h2 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="space-y-3" id="faq-accordion">
+      {faqs.map((item, idx) => (
+        <details
+          class="group rounded-2xl bg-[#0b1a33]/35 border border-[#17335e] hover:border-[#00d4ff]/50 transition-colors overflow-hidden"
+          open={idx === 0}
+        >
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none select-none">
+            <span class="text-sm sm:text-base font-bold text-white group-hover:text-[#00d4ff] transition-colors">
+              {item.question}
+            </span>
+            <span class="shrink-0 w-7 h-7 rounded-full bg-black/70 border border-neutral-800 text-[#00d4ff] flex items-center justify-center transition-transform group-open:rotate-45">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 5v14m-7-7h14" />
+              </svg>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 text-xs sm:text-sm leading-relaxed prose-crew border-t border-white/5 mt-1 pt-4">
+            <Fragment set:html={renderMarkdown(item.answer)} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

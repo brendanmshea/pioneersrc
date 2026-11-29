@@ -1,0 +1,242 @@
+---
+import { getCrewData } from '../lib/sanity';
+const crewData = await getCrewData();
+const { general } = crewData;
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/' || currentPath === '';
+
+const navLinks = [
+  { href: '/', label: 'Home', external: false },
+  { href: '/events', label: 'Events', external: false },
+  { href: '/about', label: 'About', external: false },
+  { href: '/leadership', label: 'Leadership', external: false },
+  { href: '/gallery', label: 'Gallery', external: false },
+  { href: '/give', label: 'Give', external: false },
+  { href: general.storeUrl, label: 'Store', external: true },
+  { href: '/contact', label: 'Contact', external: false },
+];
+---
+
+<header
+  id="main-header"
+  data-is-home={isHome ? 'true' : 'false'}
+  class={`z-50 w-full bg-black/90 backdrop-blur-md border-b border-neutral-900 shadow-xl shadow-black/50 transition-transform duration-300 ease-in-out md:sticky md:top-0 md:translate-y-0 ${
+    isHome ? 'fixed top-0 inset-x-0 -translate-y-full' : 'sticky top-0 translate-y-0'
+  }`}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="/images/pioneers-logo-white.png"
+          alt="PIONEERS Run Crew Logo"
+          class="h-11 w-auto object-contain transition-transform group-hover:scale-105"
+        />
+        <div class="hidden xl:flex flex-col border-l border-neutral-800 pl-3">
+          <span class="font-display text-xl text-white tracking-wider flex items-center gap-1.5 leading-none">
+            PIONEERS <span class="w-2 h-2 rounded-full bg-[#00d4ff] inline-block"></span>
+          </span>
+          <span class="text-[10px] font-bold tracking-widest text-[#38bdf8] uppercase mt-0.5">
+            Est. 2017 &bull; Boston
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1" aria-label="Main Navigation">
+        {navLinks.map((link) => {
+          const isActive =
+            !link.external &&
+            (currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)));
+          return (
+            <a
+              href={link.href}
+              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              class={`px-2 lg:px-2.5 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all inline-flex items-center gap-1 ${
+                isActive
+                  ? 'text-[#00d4ff] bg-[#0b1a33] border-b-2 border-[#00d4ff]'
+                  : 'text-neutral-300 hover:text-white hover:bg-[#0b1a33]/60'
+              }`}
+            >
+              <span>{link.label}</span>
+              {link.external && (
+                <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2.5"
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              )}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/events"
+          class="hidden sm:inline-flex items-center gap-2 px-4 lg:px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black bg-[#00d4ff] hover:bg-[#38bdf8] rounded-xl shadow-lg shadow-[#00d4ff]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+        >
+          <span>Run With Us</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="md:hidden p-2.5 rounded-xl text-neutral-400 hover:text-white hover:bg-[#0b1a33] focus:outline-hidden"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-neutral-900 bg-black/95 backdrop-blur-xl px-4 pt-3 pb-6 space-y-1.5 max-h-[calc(100vh-5rem)] overflow-y-auto"
+  >
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider text-neutral-300 hover:text-[#00d4ff] hover:bg-[#0b1a33]/80"
+      >
+        <span>{link.label}</span>
+        {link.external && (
+          <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+            />
+          </svg>
+        )}
+      </a>
+    ))}
+    <div class="pt-4">
+      <a
+        href="/events"
+        class="w-full flex items-center justify-center gap-2 px-5 py-3 text-xs font-black uppercase tracking-wider text-black bg-[#00d4ff] rounded-xl"
+      >
+        <span>Run With Us Every Wednesday</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupMobileNavbar() {
+    const header = document.getElementById('main-header');
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    if (!header) return;
+
+    const SCROLL_THRESHOLD = 50;
+
+    function isMenuOpen() {
+      return menu ? !menu.classList.contains('hidden') : false;
+    }
+
+    function updateNavbar() {
+      const isMobile = window.innerWidth < 768;
+      if (!isMobile) {
+        header.classList.remove('-translate-y-full');
+        header.classList.add('translate-y-0');
+        return;
+      }
+
+      const rawPath = (window.location.pathname || '').replace(/\/+$/, '') || '/';
+      const isHomePage = rawPath === '/' || header.getAttribute('data-is-home') === 'true';
+
+      if (!isHomePage) {
+        header.classList.remove('-translate-y-full');
+        header.classList.add('translate-y-0');
+        return;
+      }
+
+      if (isMenuOpen() || window.scrollY > SCROLL_THRESHOLD) {
+        header.classList.remove('-translate-y-full');
+        header.classList.add('translate-y-0');
+      } else {
+        header.classList.remove('translate-y-0');
+        header.classList.add('-translate-y-full');
+      }
+    }
+
+    if (btn && menu && menuIcon && closeIcon) {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const willBeHidden = !menu.classList.contains('hidden');
+        if (willBeHidden) {
+          menu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        } else {
+          menu.classList.remove('hidden');
+          menuIcon.classList.add('hidden');
+          closeIcon.classList.remove('hidden');
+        }
+        updateNavbar();
+      };
+
+      const drawerLinks = menu.querySelectorAll('a');
+      drawerLinks.forEach((link) => {
+        link.onclick = () => {
+          menu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+          updateNavbar();
+        };
+      });
+    }
+
+    if (!header.dataset.navInitialized) {
+      header.dataset.navInitialized = 'true';
+      let ticking = false;
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              updateNavbar();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateNavbar, { passive: true });
+    }
+
+    updateNavbar();
+  }
+
+  setupMobileNavbar();
+  document.addEventListener('astro:page-load', setupMobileNavbar);
+</script>

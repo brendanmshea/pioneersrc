@@ -1,0 +1,128 @@
+---
+import { getCrewData } from '../lib/sanity';
+const crewData = await getCrewData();
+const { general } = crewData;
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-black border-t border-neutral-900 text-neutral-400 text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+      <!-- Brand & Mission -->
+      <div class="md:col-span-2 lg:col-span-2 space-y-4">
+        <a href="/" class="flex items-center gap-3.5">
+          <img
+            src="/images/pioneers-logo-navy.jpg"
+            alt="PIONEERS Run Crew"
+            class="h-12 w-12 rounded-xl object-cover border border-[#17335e]"
+          />
+          <div class="flex flex-col">
+            <span class="font-display text-2xl text-white tracking-wider leading-none">
+              PIONEERS RUN CREW
+            </span>
+            <span class="text-[10px] font-bold text-[#00d4ff] uppercase tracking-widest mt-1">
+              {general.tagline}
+            </span>
+          </div>
+        </a>
+        <p class="text-xs sm:text-sm text-neutral-400 max-w-sm leading-relaxed font-normal">
+          {general.description}
+        </p>
+        <div class="pt-1 flex flex-wrap items-center gap-3 text-xs text-neutral-400">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0b1a33] border border-[#17335e] text-neutral-200 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#00d4ff]"></span>
+            {general.weeklyRunDay} &bull; {general.weeklyRunTime}
+          </span>
+          <span>Boston, MA</span>
+        </div>
+      </div>
+
+      <!-- Explore -->
+      <div>
+        <h4 class="text-xs font-black uppercase tracking-wider text-[#00d4ff] mb-4">
+          Explore
+        </h4>
+        <ul class="space-y-2.5 text-xs sm:text-sm font-semibold">
+          <li><a href="/events" class="hover:text-[#00d4ff] transition-colors">Events & Weekly Runs</a></li>
+          <li><a href="/about" class="hover:text-[#00d4ff] transition-colors">About & History</a></li>
+          <li><a href="/leadership" class="hover:text-[#00d4ff] transition-colors">Leadership</a></li>
+          <li><a href="/gallery" class="hover:text-[#00d4ff] transition-colors">Photo Gallery</a></li>
+          <li><a href="/give" class="hover:text-[#00d4ff] transition-colors">Give & Support</a></li>
+          <li>
+            <a
+              href={general.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#00d4ff] transition-colors inline-flex items-center gap-1"
+            >
+              <span>PYNRS Store</span>
+              <span class="text-[10px] text-neutral-500">↗</span>
+            </a>
+          </li>
+          <li><a href="/contact" class="hover:text-[#00d4ff] transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div>
+        <h4 class="text-xs font-black uppercase tracking-wider text-white mb-4">
+          Connect
+        </h4>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <p>Reach the crew at:</p>
+          <p>
+            <a href={`mailto:${general.contactEmail}`} class="text-[#38bdf8] hover:text-[#00d4ff] transition-colors font-semibold">
+              {general.contactEmail}
+            </a>
+          </p>
+        </div>
+        <div class="mt-6 flex flex-col gap-2.5 items-start">
+          <a
+            href="/events"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] text-black hover:bg-[#38bdf8] transition-colors"
+          >
+            <span>Join Wednesday Run</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+          <a
+            href={general.twentySixTrueUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-300 hover:text-[#00d4ff] transition-colors"
+          >
+            <span>Visit 26.TRUE Marathon</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 pt-8 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+      <div>
+        &copy; {currentYear} {general.name}. Hosted on Cloudflare Pages.
+      </div>
+      <div class="flex items-center gap-6">
+        <a
+          href={general.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#00d4ff] transition-colors font-semibold"
+        >
+          Instagram
+        </a>
+        <a
+          href={general.twentySixTrueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#38bdf8] hover:text-[#00d4ff] transition-colors font-bold"
+        >
+          26.TRUE
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

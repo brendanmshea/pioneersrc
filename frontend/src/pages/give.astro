@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCrewData } from '../lib/sanity';
+
+const crewData = await getCrewData();
+const { general, give } = crewData;
+---
+
+<Layout
+  title={`Give & Support — ${general.name}`}
+  description="Support PIONEERS Run Crew via Venmo or tax-deductible donations through our fiscal sponsor, the Dudley Street Neighborhood Initiative (DSNI)."
+>
+  <!-- Hero Section -->
+  <section class="relative py-14 sm:py-20 bg-black border-b border-neutral-900 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <div class="absolute top-0 right-1/4 w-[500px] h-[350px] bg-[#00d4ff]/12 blur-[150px] rounded-full"></div>
+      <div class="absolute bottom-0 left-10 w-[400px] h-[300px] bg-[#0b1a33]/80 blur-[140px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-[#0b1a33] border border-[#17335e] text-[#00d4ff]">
+          Fueling Boston’s Running Community
+        </div>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]">
+          {give.headline}
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
+          {give.subheadline}
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <a
+            href={general.donationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-3 px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-wider text-black bg-[#00d4ff] hover:bg-[#38bdf8] rounded-2xl shadow-xl shadow-[#00d4ff]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center"
+          >
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              />
+            </svg>
+            <span>Make A Tax-Deductible Gift</span>
+          </a>
+
+          <div class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-[#0b1a33]/60 border border-[#17335e] text-xs font-bold text-neutral-200">
+            <span class="text-[#00d4ff] uppercase tracking-wider">Venmo:</span>
+            <span class="font-mono text-white">{give.venmoHandle}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ways To Give & Impact -->
+  <section class="py-16 sm:py-20 bg-black border-b border-neutral-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-neutral-300 leading-relaxed">
+          {give.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+
+          <div class="pt-6 border-t border-neutral-900 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-[#0b1a33]/40 border border-[#17335e] space-y-2">
+              <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+                Direct Crew Support
+              </div>
+              <div class="font-display text-2xl text-white uppercase">Venmo {give.venmoHandle}</div>
+              <p class="text-xs text-neutral-300 leading-relaxed">
+                Supports weekly run hydration, community social gatherings, and day-to-day crew essentials.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#0b1a33]/40 border border-[#17335e] space-y-2">
+              <div class="text-xs font-black uppercase tracking-widest text-[#38bdf8]">
+                Fiscal Sponsor (501c3)
+              </div>
+              <div class="font-display text-2xl text-white uppercase">DSNI</div>
+              <p class="text-xs text-neutral-300 leading-relaxed">
+                {give.fiscalSponsorNote}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="p-8 rounded-3xl bg-[#0b1a33]/50 border border-[#17335e] space-y-6 shadow-2xl">
+            <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+              What Your Support Powers
+            </div>
+            <ul class="space-y-4 text-sm text-neutral-200">
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-[#00d4ff] mt-2 shrink-0"></span>
+                <span><strong>Free Weekly Wednesday Runs</strong> welcoming walkers and runners across 1, 3, and 5 miles.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-[#00d4ff] mt-2 shrink-0"></span>
+                <span><strong>Crewzer Cohort Leadership</strong> equipping emerging community captains and pace leads.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-2 h-2 rounded-full bg-[#00d4ff] mt-2 shrink-0"></span>
+                <span><strong>Accessible Event Entry</strong> keeping community staples like 26.TRUE and seasonal series welcoming for all.</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-white/10">
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#00d4ff] hover:text-white transition-colors"
+              >
+                <span>Inquire About Sponsorships & Partnerships</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

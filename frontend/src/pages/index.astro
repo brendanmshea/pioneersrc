@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BannerPhoto from '../components/BannerPhoto.astro';
+import Hero from '../components/Hero.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import WeeklyRunPreview from '../components/WeeklyRunPreview.astro';
+import HighlightsSection from '../components/HighlightsSection.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { getCrewData } from '../lib/sanity';
+
+const crewData = await getCrewData();
+const { general } = crewData;
+---
+
+<Layout>
+  <!-- Full-Bleed Community Photo Banner -->
+  <BannerPhoto />
+
+  <!-- Hero with Next Wednesday Run Countdown -->
+  <Hero />
+
+  <!-- 5-Photo Showcase + Explore Gallery CTA -->
+  <PhotoStrip section={1} />
+
+  <!-- Weekly Run Breakdown & PYNRS Store Preview -->
+  <WeeklyRunPreview />
+
+  <!-- Panoramic Breaker Photo + Unified Lightbox -->
+  <PhotoStrip section={2} />
+
+  <!-- 4 Crew Pillars -->
+  <HighlightsSection />
+
+  <!-- Voices From The Crew -->
+  <TestimonialsSection />
+
+  <!-- New Runner FAQs -->
+  <FaqAccordion limit={4} />
+
+  <!-- Pre-Footer CTA -->
+  <section class="relative py-20 lg:py-28 bg-black border-t border-neutral-900 text-center overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <img
+        src="/images/photos/web/562A8170.jpg"
+        alt="PIONEERS Run Crew community in Boston"
+        class="w-full h-full object-cover object-center opacity-35 filter brightness-85 contrast-110"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-[#0b1a33]/60"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#00d4ff]/15 blur-[150px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#00d4ff] text-black mb-6">
+        {general.weeklyRunDay} &bull; {general.weeklyRunTime}
+      </div>
+
+      <h2 class="font-display text-4xl sm:text-6xl text-white uppercase tracking-wide mb-6">
+        Ready To Run With PIONEERS?
+      </h2>
+
+      <p class="text-base sm:text-lg text-neutral-200 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+        Show up as you are. Whether it’s your first 1-mile walk or your next marathon cycle, you’ll find pace groups, neighborhood pride, and real community.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="/events"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 text-xs sm:text-sm font-black uppercase tracking-wider text-black bg-[#00d4ff] hover:bg-[#38bdf8] rounded-2xl shadow-xl shadow-[#00d4ff]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+        >
+          <span>Explore Events & Runs</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+        <a
+          href="/give"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-[#0b1a33]/80 hover:bg-[#0f2342] border border-[#17335e] rounded-2xl transition-all"
+        >
+          <span>Support The Crew</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

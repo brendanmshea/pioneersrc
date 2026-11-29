@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCrewData } from '../lib/sanity';
+
+const crewData = await getCrewData();
+const { general } = crewData;
+---
+
+<Layout
+  title={`Contact — ${general.name}`}
+  description="Connect with PIONEERS Run Crew via email, Heylo, or Instagram, or pull up to our Weekly Wednesday 6:30 PM run in Boston."
+>
+  <!-- Hero -->
+  <section class="relative py-14 sm:py-20 bg-black border-b border-neutral-900 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none z-0">
+      <div class="absolute top-0 right-1/4 w-[480px] h-[340px] bg-[#00d4ff]/12 blur-[150px] rounded-full"></div>
+      <div class="absolute bottom-0 left-10 w-[400px] h-[300px] bg-[#0b1a33]/80 blur-[140px] rounded-full"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-[#0b1a33] border border-[#17335e] text-[#00d4ff]">
+          Get In Touch
+        </div>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]">
+          Connect With <span class="text-[#00d4ff]">The Crew</span>
+        </h1>
+        <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
+          Have a question about your first Wednesday run, community partnerships, press, or volunteering? Reach out directly or join us in person.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Cards -->
+  <section class="py-16 sm:py-20 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+        <!-- Email -->
+        <div class="rounded-3xl bg-[#0b1a33]/40 border border-[#17335e] p-7 space-y-4">
+          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+            General & Partnerships
+          </div>
+          <h2 class="font-display text-3xl text-white uppercase">Email The Crew</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            For community questions, brand partnerships, media inquiries, or Crewzer Cohort interest.
+          </p>
+          <div class="pt-2">
+            <a
+              href={`mailto:${general.contactEmail}`}
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black transition-all"
+            >
+              <span>{general.contactEmail}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Heylo / Community Chat -->
+        <div class="rounded-3xl bg-[#0b1a33]/40 border border-[#17335e] p-7 space-y-4">
+          <div class="text-xs font-black uppercase tracking-widest text-[#38bdf8]">
+            Weekly Run Updates
+          </div>
+          <h2 class="font-display text-3xl text-white uppercase">Heylo & Social</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            RSVP for weekly Wednesday runs, view exact start spots, and stay updated on Dear Summer Tour stops.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <a
+              href={general.heyloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-white text-black hover:bg-[#00d4ff] transition-colors"
+            >
+              <span>Join Heylo ↗</span>
+            </a>
+            <a
+              href={general.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-black/70 border border-neutral-800 text-white hover:border-[#00d4ff] transition-colors"
+            >
+              <span>@pioneersrc ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Weekly Meetup -->
+        <div class="rounded-3xl bg-[#0b1a33]/40 border border-[#17335e] p-7 space-y-4">
+          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+            In Person
+          </div>
+          <h2 class="font-display text-3xl text-white uppercase">Wednesday 6:30 PM</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed">
+            {general.weeklyRunLocation}. Distances: {general.weeklyRunDistances}.
+          </p>
+          <div class="pt-2">
+            <a
+              href="/events"
+              class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#00d4ff] hover:text-white transition-colors"
+            >
+              <span>View Weekly Run Details</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 26.TRUE & Store Cross-Links -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl bg-neutral-950 border border-neutral-800 p-8 flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-black uppercase tracking-widest text-[#38bdf8]">
+              Boston's Untimed Marathon
+            </div>
+            <h3 class="font-display text-3xl text-white uppercase mt-1">26.TRUE Inquiries</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Questions about 26.TRUE Marathon & Half Marathon registration, cheer zones, or volunteering? Visit the dedicated race site or email <span class="text-white font-semibold">26.true@pioneersrc.com</span>.
+            </p>
+          </div>
+          <div>
+            <a
+              href={general.twentySixTrueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#00d4ff] hover:text-white transition-colors"
+            >
+              <span>Go to 26true.com ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-neutral-950 border border-neutral-800 p-8 flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
+              Official Gear & Apparel
+            </div>
+            <h3 class="font-display text-3xl text-white uppercase mt-1">PYNRS × PIONEERS Store</h3>
+            <p class="text-sm text-neutral-300 mt-2">
+              Shop PIONEERS Run Crew gear and performance streetwear directly on PYNRS.
+            </p>
+          </div>
+          <div>
+            <a
+              href={general.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#00d4ff] hover:text-white transition-colors"
+            >
+              <span>Visit pynrs.com ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

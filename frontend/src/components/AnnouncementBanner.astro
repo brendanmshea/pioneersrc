@@ -1,0 +1,26 @@
+---
+import { getCrewData } from '../lib/sanity';
+const crewData = await getCrewData();
+const { announcement } = crewData;
+---
+
+{announcement && announcement.active && (
+  <div class="bg-[#0b1a33] border-b border-[#17335e] text-neutral-200 text-xs sm:text-sm font-medium py-2.5 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="bg-[#00d4ff] text-black uppercase font-black text-[10px] tracking-wider px-2.5 py-0.5 rounded-full">
+          {announcement.badge}
+        </span>
+        <span class="text-neutral-200">{announcement.message}</span>
+      </div>
+      {announcement.linkText && (
+        <a
+          href={announcement.linkUrl}
+          class="shrink-0 font-bold text-[#00d4ff] hover:text-[#38bdf8] transition-colors flex items-center gap-1 underline underline-offset-2"
+        >
+          {announcement.linkText} &rarr;
+        </a>
+      )}
+    </div>
+  </div>
+)}
