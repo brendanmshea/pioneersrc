@@ -5,7 +5,7 @@ import { createClient } from '@sanity/client';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id';
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ik803wa8';
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
 const token = process.env.SANITY_AUTH_TOKEN;
 

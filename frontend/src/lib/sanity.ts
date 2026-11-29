@@ -3,7 +3,7 @@ import { createImageUrlBuilder } from '@sanity/image-url';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
 import { crewData as localCrewData } from '../data/crewData';
 
-export const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || '';
+export const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID || 'ik803wa8';
 export const dataset = import.meta.env.PUBLIC_SANITY_DATASET || 'production';
 export const apiVersion = '2024-01-01';
 
@@ -113,20 +113,28 @@ export async function getCrewData(): Promise<typeof localCrewData> {
 
         events:
           crewEvents && crewEvents.length > 0
-            ? crewEvents.map((ev: any, idx: number) => ({
-                id: ev._id || `event-${idx + 1}`,
-                title: ev.title || 'Crew Event',
-                category: ev.category || 'Community',
-                scheduleLabel: ev.scheduleLabel || '',
-                location: ev.location || 'Boston, MA',
-                description: ev.description || '',
-                highlights: Array.isArray(ev.highlights) ? ev.highlights : [],
-                ctaLabel: ev.ctaLabel || 'Learn More',
-                ctaUrl: ev.ctaUrl || '/contact',
-                image: builder && ev.image ? builder.image(ev.image).width(1200).url() : undefined,
-                featured: Boolean(ev.featured),
-                order: typeof ev.order === 'number' ? ev.order : idx + 1,
-              }))
+            ? crewEvents.map((ev: any, idx: number) => {
+                const localMatch =
+                  localCrewData.events.find((le) => le.title.toLowerCase() === (ev.title || '').toLowerCase()) ||
+                  localCrewData.events[idx];
+                return {
+                  id: ev._id || `event-${idx + 1}`,
+                  title: ev.title || 'Crew Event',
+                  category: ev.category || 'Community',
+                  scheduleLabel: ev.scheduleLabel || '',
+                  location: ev.location || 'Boston, MA',
+                  description: ev.description || '',
+                  highlights: Array.isArray(ev.highlights) ? ev.highlights : [],
+                  ctaLabel: ev.ctaLabel || 'Learn More',
+                  ctaUrl: ev.ctaUrl || '/contact',
+                  image:
+                    builder && ev.image
+                      ? builder.image(ev.image).width(1200).url()
+                      : localMatch?.image,
+                  featured: Boolean(ev.featured),
+                  order: typeof ev.order === 'number' ? ev.order : idx + 1,
+                };
+              })
             : localCrewData.events,
 
         leaders:

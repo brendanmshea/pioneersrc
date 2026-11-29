@@ -6,7 +6,7 @@ export default defineConfig({
   name: 'default',
   title: 'PIONEERS Run Crew CMS',
 
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'ik803wa8',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
   plugins: [structureTool()],
