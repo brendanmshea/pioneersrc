@@ -9,14 +9,20 @@ const coreValues = [
   {
     title: "Explore",
     desc: "We build community connectedness. Rather than focusing on pace and speed, we create a social setting that encourages relationship-building during our weekly runs.",
+    image: "/images/value-explore.webp",
+    alt: "PIONEERS Run Crew runners smiling and high-fiving during a weekly night run",
   },
   {
     title: "Motivate",
     desc: "We run in Boston's historically black neighborhoods to encourage exploration of the city's rich history and normalize running in our communities.",
+    image: "/images/value-motivate.webp",
+    alt: "PIONEERS Run Crew leader speaking on a megaphone to motivate the crew",
   },
   {
     title: "Inspire",
     desc: "We root for runners on the margin - all faces, all paces. We believe running can help overcome physical and mental health disparities and promote holistic wellness.",
+    image: "/images/value-inspire.webp",
+    alt: "PIONEERS Run Crew community huddle before running through Boston neighborhoods",
   },
 ];
 ---
@@ -124,17 +130,29 @@ const coreValues = [
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {coreValues.map((val, idx) => (
-            <div class="rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] p-7 space-y-3">
-              <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
-                0{idx + 1}
+            <article class="group rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] hover:border-[#00d4ff]/60 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-xl">
+              <div class="relative aspect-[4/3] w-full bg-[#0b1a33] border-b border-[#17335e]/70 overflow-hidden">
+                <img
+                  src={val.image}
+                  alt={val.alt}
+                  class="w-full h-full object-cover object-[50%_25%] transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
               </div>
-              <h3 class="font-display text-3xl text-white uppercase tracking-wide">
-                {val.title}
-              </h3>
-              <p class="text-sm text-neutral-300 leading-relaxed">{val.desc}</p>
-            </div>
+
+              <div class="p-6 sm:p-7 flex flex-col flex-1 space-y-3">
+                <div>
+                  <h3 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide leading-none mt-1">
+                    {val.title}
+                  </h3>
+                </div>
+                <p class="text-sm text-neutral-300 leading-relaxed">
+                  {val.desc}
+                </p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
