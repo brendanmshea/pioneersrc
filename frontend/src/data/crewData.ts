@@ -21,7 +21,6 @@ export interface Leader {
   tenure: string;
   bio: string;
   image?: string;
-  instagram?: string;
   order?: number;
 }
 
@@ -224,7 +223,6 @@ export const crewData = {
       status: 'current',
       tenure: '2017 – Present',
       bio: 'Founded PIONEERS Run Crew in 2017 to make running equitable, accessible, and culturally rooted for Boston’s Black and Brown communities, and later launched the performance streetwear brand PYNRS.',
-      instagram: '@sidbap',
       order: 1,
     },
     {

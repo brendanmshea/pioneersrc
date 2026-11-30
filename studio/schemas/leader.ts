@@ -52,12 +52,6 @@ export default defineType({
       options: { hotspot: true },
     }),
     defineField({
-      name: 'instagram',
-      title: 'Instagram Handle (Optional)',
-      type: 'string',
-      description: 'e.g. @handle',
-    }),
-    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',

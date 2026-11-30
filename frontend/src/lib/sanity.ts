@@ -146,8 +146,7 @@ export async function getCrewData(): Promise<typeof localCrewData> {
                 status: l.status === 'past' ? 'past' : 'current',
                 tenure: l.tenure || '',
                 bio: l.bio || '',
-                image: builder && l.image ? builder.image(l.image).width(800).url() : undefined,
-                instagram: l.instagram || '',
+                image: builder && l.image ? builder.image(l.image).width(1000).url() : undefined,
                 order: typeof l.order === 'number' ? l.order : idx + 1,
               }))
             : localCrewData.leaders,

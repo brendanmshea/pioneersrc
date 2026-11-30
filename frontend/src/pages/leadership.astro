@@ -1,24 +1,24 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { getCrewData } from '../lib/sanity';
+import Layout from "../layouts/Layout.astro";
+import { getCrewData } from "../lib/sanity";
 
 const crewData = await getCrewData();
 const { general, leaders } = crewData;
 
 const currentLeaders = (leaders || [])
-  .filter((l) => l.status !== 'past')
+  .filter((l) => l.status !== "past")
   .sort((a, b) => (a.order ?? 10) - (b.order ?? 10));
 
 const pastLeaders = (leaders || [])
-  .filter((l) => l.status === 'past')
+  .filter((l) => l.status === "past")
   .sort((a, b) => (a.order ?? 10) - (b.order ?? 10));
 
 function getInitials(name: string) {
-  return (name || 'PR')
+  return (name || "PR")
     .split(/\s+/)
     .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() || '')
-    .join('');
+    .map((w) => w[0]?.toUpperCase() || "")
+    .join("");
 }
 ---
 
@@ -35,14 +35,13 @@ function getInitials(name: string) {
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-[#0b1a33] border border-[#17335e] text-[#00d4ff]">
-          Captains & Community Organizers
-        </div>
         <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white uppercase tracking-wide leading-[0.95]">
           Crew <span class="text-[#00d4ff]">Leadership</span>
         </h1>
         <p class="text-base sm:text-lg text-neutral-300 leading-relaxed">
-          PIONEERS Run Crew is powered by community builders, captains, and pace leads who plan routes, welcome first-timers, and sustain our culture—past and present.
+          PIONEERS Run Crew is powered by community builders, captains, and pace
+          leads who plan routes, welcome first-timers, and sustain our
+          culture—past and present.
         </p>
       </div>
     </div>
@@ -53,63 +52,51 @@ function getInitials(name: string) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
         <div>
-          <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff] mb-2">
-            Stewarding The Crew Today
-          </div>
           <h2 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
             Current Leaders
           </h2>
         </div>
-        <span class="text-xs font-bold text-neutral-400">
-          {currentLeaders.length} Active Leaders
-        </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {currentLeaders.map((leader) => (
-          <article class="rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] hover:border-[#00d4ff]/60 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
-            <div>
-              <div class="flex items-center gap-4 mb-5">
-                {leader.image ? (
-                  <img
-                    src={leader.image}
-                    alt={leader.name}
-                    class="w-16 h-16 rounded-2xl object-cover border border-[#17335e] shrink-0"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="w-16 h-16 rounded-2xl bg-[#0b1a33] border border-[#00d4ff]/40 flex items-center justify-center shrink-0">
-                    <span class="font-display text-2xl text-[#00d4ff] tracking-wider">
-                      {getInitials(leader.name)}
-                    </span>
+          <article class="group rounded-3xl bg-[#0b1a33]/35 border border-[#17335e] hover:border-[#00d4ff]/60 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-xl">
+            <div class="aspect-[4/3] w-full bg-[#0b1a33] border-b border-[#17335e]/70 overflow-hidden">
+              {leader.image ? (
+                <img
+                  src={leader.image}
+                  alt={leader.name}
+                  class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="w-full h-full bg-gradient-to-br from-[#0b1a33] to-black flex items-center justify-center">
+                  <span class="font-display text-6xl text-[#00d4ff] tracking-wider">
+                    {getInitials(leader.name)}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div class="p-6 sm:p-7 flex flex-col flex-1 space-y-4">
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide leading-none">
+                  {leader.name}
+                </h3>
+                <div class="text-xs font-black uppercase tracking-wider text-[#00d4ff] mt-1.5">
+                  {leader.role}
+                </div>
+                {leader.tenure && (
+                  <div class="text-[11px] font-semibold text-neutral-400 mt-1">
+                    {leader.tenure}
                   </div>
                 )}
-
-                <div>
-                  <h3 class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wide leading-none">
-                    {leader.name}
-                  </h3>
-                  <div class="text-xs font-black uppercase tracking-wider text-[#00d4ff] mt-1">
-                    {leader.role}
-                  </div>
-                  {leader.tenure && (
-                    <div class="text-[11px] font-semibold text-neutral-400 mt-0.5">
-                      {leader.tenure}
-                    </div>
-                  )}
-                </div>
               </div>
 
               <p class="text-sm text-neutral-300 leading-relaxed">
                 {leader.bio}
               </p>
             </div>
-
-            {leader.instagram && (
-              <div class="mt-5 pt-4 border-t border-white/10 text-xs font-bold text-[#38bdf8]">
-                {leader.instagram}
-              </div>
-            )}
           </article>
         ))}
       </div>
@@ -121,51 +108,45 @@ function getInitials(name: string) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
         <div>
-          <div class="text-xs font-black uppercase tracking-widest text-[#38bdf8] mb-2">
-            Legacy & Alumni Captains
-          </div>
           <h2 class="font-display text-4xl sm:text-5xl text-white uppercase tracking-wide">
             Past Leaders
           </h2>
         </div>
-        <span class="text-xs font-bold text-neutral-400">
-          Founding & Alumni Builders
-        </span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {pastLeaders.map((leader) => (
-          <article class="rounded-3xl bg-neutral-950/90 border border-neutral-800 hover:border-[#38bdf8]/50 p-6 sm:p-7 flex flex-col justify-between transition-all shadow-xl">
-            <div>
-              <div class="flex items-center gap-4 mb-5">
-                {leader.image ? (
-                  <img
-                    src={leader.image}
-                    alt={leader.name}
-                    class="w-16 h-16 rounded-2xl object-cover border border-neutral-800 shrink-0 grayscale"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div class="w-16 h-16 rounded-2xl bg-[#0b1a33]/60 border border-neutral-800 flex items-center justify-center shrink-0">
-                    <span class="font-display text-2xl text-[#38bdf8] tracking-wider">
-                      {getInitials(leader.name)}
-                    </span>
+          <article class="group rounded-3xl bg-neutral-950/90 border border-neutral-800 hover:border-[#38bdf8]/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 shadow-xl">
+            <div class="aspect-[4/3] w-full bg-[#0b1a33]/60 border-b border-neutral-800 overflow-hidden">
+              {leader.image ? (
+                <img
+                  src={leader.image}
+                  alt={leader.name}
+                  class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="w-full h-full bg-gradient-to-br from-[#0b1a33]/60 to-black flex items-center justify-center">
+                  <span class="font-display text-6xl text-[#38bdf8] tracking-wider">
+                    {getInitials(leader.name)}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div class="p-6 sm:p-7 flex flex-col flex-1 space-y-4">
+              <div>
+                <h3 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide leading-none">
+                  {leader.name}
+                </h3>
+                <div class="text-xs font-black uppercase tracking-wider text-[#38bdf8] mt-1.5">
+                  {leader.role}
+                </div>
+                {leader.tenure && (
+                  <div class="text-[11px] font-semibold text-neutral-400 mt-1">
+                    {leader.tenure}
                   </div>
                 )}
-
-                <div>
-                  <h3 class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wide leading-none">
-                    {leader.name}
-                  </h3>
-                  <div class="text-xs font-black uppercase tracking-wider text-[#38bdf8] mt-1">
-                    {leader.role}
-                  </div>
-                  {leader.tenure && (
-                    <div class="text-[11px] font-semibold text-neutral-400 mt-0.5">
-                      {leader.tenure}
-                    </div>
-                  )}
-                </div>
               </div>
 
               <p class="text-sm text-neutral-300 leading-relaxed">
@@ -189,7 +170,9 @@ function getInitials(name: string) {
           The Crewzer Cohort
         </h2>
         <p class="text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto leading-relaxed">
-          Our 6-month Crewzer Cohort leadership initiative empowers members to step up as pace leads, route planners, and community organizers who keep PIONEERS thriving.
+          Our 6-month Crewzer Cohort leadership initiative empowers members to
+          step up as pace leads, route planners, and community organizers who
+          keep PIONEERS thriving.
         </p>
         <div class="pt-2">
           <a
