@@ -60,14 +60,19 @@ const { general } = crewData;
       <!-- Right: PYNRS & Community Feature Card -->
       <div class="lg:col-span-6">
         <div class="relative rounded-3xl overflow-hidden bg-[#0b1a33]/60 border border-[#17335e] p-6 sm:p-8 shadow-2xl">
-          <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-6 border border-neutral-800">
+          <a
+            href={general.storeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block aspect-[4/3] rounded-2xl overflow-hidden mb-6 border border-neutral-800 bg-[#e8e8e8] group"
+          >
             <img
-              src="/images/photos/web/562A6072.jpg"
-              alt="PIONEERS Run Crew Wednesday night meetup"
-              class="w-full h-full object-cover object-center"
+              src="/images/pynrs-hoodie.jpg"
+              alt="PYNRS Run The Culture Hoodie"
+              class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
-          </div>
+          </a>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
