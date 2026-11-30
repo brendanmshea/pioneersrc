@@ -21,6 +21,7 @@ export interface Leader {
   tenure: string;
   bio: string;
   image?: string;
+  photographer?: string;
   order?: number;
 }
 

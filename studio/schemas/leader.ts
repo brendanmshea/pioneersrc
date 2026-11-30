@@ -52,6 +52,12 @@ export default defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: 'photographer',
+      title: 'Portrait Photographer Credit (Optional)',
+      type: 'string',
+      description: 'e.g. @chartumi_snaps, @ShotByEK',
+    }),
+    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',
