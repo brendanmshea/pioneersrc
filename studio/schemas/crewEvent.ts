@@ -18,12 +18,12 @@ export default defineType({
       options: {
         list: [
           { title: 'Weekly Run', value: 'Weekly Run' },
-          { title: 'Signature Race', value: 'Signature Race' },
+          { title: 'Signature Run', value: 'Signature Run' },
           { title: 'Seasonal Series', value: 'Seasonal Series' },
           { title: 'Community', value: 'Community' },
         ],
       },
-      initialValue: 'Signature Race',
+      initialValue: 'Signature Run',
     }),
     defineField({
       name: 'scheduleLabel',

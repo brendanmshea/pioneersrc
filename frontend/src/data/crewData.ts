@@ -1,7 +1,7 @@
 export interface CrewEvent {
   id: string;
   title: string;
-  category: 'Weekly Run' | 'Signature Race' | 'Seasonal Series' | 'Community' | string;
+  category: 'Weekly Run' | 'Signature Run' | 'Seasonal Series' | 'Community' | string;
   scheduleLabel: string;
   location: string;
   description: string;
@@ -158,7 +158,7 @@ export const crewData = {
     {
       id: '26-true',
       title: '26.TRUE Marathon & Half Marathon',
-      category: 'Signature Race',
+      category: 'Signature Run',
       scheduleLabel: 'Spring • Boston, MA',
       location: '100% Inside Boston City Limits',
       description:
@@ -188,7 +188,7 @@ export const crewData = {
     {
       id: 'anniversary-run',
       title: 'PRC Anniversary 10K & Half Marathon',
-      category: 'Signature Race',
+      category: 'Signature Run',
       scheduleLabel: 'Annual Crew Milestone',
       location: 'Boston, MA',
       description:
