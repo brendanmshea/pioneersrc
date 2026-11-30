@@ -1,24 +1,23 @@
 ---
 const bannerSlides = [
   {
-    src: '/images/photos/web/banner.jpg',
-    srcMobile: '/images/photos/web/banner-mobile.jpg',
-    alt: 'PIONEERS Run Crew community runners taking to Boston streets together',
-    photographer: '@chartumi_snaps',
-  },
-  {
-    src: '/images/photos/start_line_2024_banner.jpg',
-    alt: 'PIONEERS Run Crew runners gathering at the start line',
+    src: '/images/photos/banner-1.jpg',
+    alt: 'PIONEERS Run Crew community huddle with hands raised together in a Boston park',
     photographer: '@franipac',
   },
   {
-    src: '/images/photos/block_party_banner.jpg',
-    alt: 'Boston neighborhood celebration and community cheer zone',
+    src: '/images/photos/banner-2.jpg',
+    alt: 'Full PIONEERS Run Crew group portrait in the park',
     photographer: '@franipac',
   },
   {
-    src: '/images/photos/block_party_2_banner.jpg',
-    alt: 'Community supporters and cheer squad along the Boston route',
+    src: '/images/photos/banner-3.jpg',
+    alt: 'PIONEERS Run Crew flag raised high in the middle of Boston runners on race morning',
+    photographer: '@franipac',
+  },
+  {
+    src: '/images/photos/banner-4.jpg',
+    alt: 'PIONEERS Run Crew community group photo gathered on the grass',
     photographer: '@franipac',
   },
 ];
@@ -46,26 +45,13 @@ const bannerSlides = [
             aria-label={`Slide ${index + 1} of ${bannerSlides.length}`}
             aria-hidden={isFirst ? 'false' : 'true'}
           >
-            {slide.srcMobile ? (
-              <picture>
-                <source media="(max-width: 640px)" srcset={slide.srcMobile} />
-                <img
-                  src={slide.src}
-                  alt={slide.alt}
-                  class="w-full h-auto max-h-[520px] lg:max-h-[560px] object-cover object-center block"
-                  loading={isFirst ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
-              </picture>
-            ) : (
-              <img
-                src={slide.src}
-                alt={slide.alt}
-                class="w-full h-full max-h-[520px] lg:max-h-[560px] object-cover object-center block"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              class="w-full h-full max-h-[520px] lg:max-h-[560px] object-cover object-center block"
+              loading={isFirst ? 'eager' : 'lazy'}
+              decoding="async"
+            />
 
             {slide.photographer && (
               <div class="absolute bottom-3 left-4 sm:bottom-4 sm:left-6 z-20 pointer-events-none">
