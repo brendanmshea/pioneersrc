@@ -55,15 +55,15 @@ export default defineType({
     }),
     defineField({
       name: 'ctaLabel',
-      title: 'Button Text',
+      title: 'Button Text (Optional)',
       type: 'string',
-      initialValue: 'Learn More',
+      description: 'Optional CTA button label (defaults to "Learn More" if Button URL is set).',
     }),
     defineField({
       name: 'ctaUrl',
-      title: 'Button URL',
+      title: 'Button URL (Optional)',
       type: 'string',
-      description: 'External URL (e.g. https://26true.com) or internal path (e.g. /contact)',
+      description: 'External URL (e.g. https://26true.com) or internal path (e.g. /contact). Leave blank to omit the button.',
     }),
     defineField({
       name: 'image',

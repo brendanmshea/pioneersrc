@@ -147,30 +147,32 @@ function toSlug(val: string) {
                 </div>
               </div>
 
-              <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
-                <a
-                  href={ev.ctaUrl || "/contact"}
-                  {...(isExternal
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black transition-all"
-                >
-                  <span>{ev.ctaLabel || "Learn More"}</span>
-                  <svg
-                    class="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+              {ev.ctaUrl && ev.ctaUrl.trim() && (
+                <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
+                  <a
+                    href={ev.ctaUrl}
+                    {...(isExternal
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] hover:bg-[#38bdf8] text-black transition-all"
                   >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2.5"
-                      d="M14 5l7 7m0 0l-7 7m7-7H3"
-                    />
-                  </svg>
-                </a>
-              </div>
+                    <span>{ev.ctaLabel || "Learn More"}</span>
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2.5"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              )}
             </article>
           );
         })}

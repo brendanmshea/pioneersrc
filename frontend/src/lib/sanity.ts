@@ -124,8 +124,8 @@ export async function getCrewData(): Promise<typeof localCrewData> {
                   location: ev.location || 'Boston, MA',
                   description: ev.description || '',
                   highlights: Array.isArray(ev.highlights) ? ev.highlights : [],
-                  ctaLabel: ev.ctaLabel || 'Learn More',
-                  ctaUrl: ev.ctaUrl || '/contact',
+                  ctaLabel: ev.ctaLabel?.trim() || '',
+                  ctaUrl: ev.ctaUrl?.trim() || '',
                   image:
                     builder && ev.image
                       ? builder.image(ev.image).width(1200).url()

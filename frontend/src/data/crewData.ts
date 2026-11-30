@@ -6,8 +6,8 @@ export interface CrewEvent {
   location: string;
   description: string;
   highlights: string[];
-  ctaLabel: string;
-  ctaUrl: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
   image?: string;
   photographer?: string;
   logo?: string;
