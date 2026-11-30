@@ -1,5 +1,5 @@
 ---
-import { getCrewData } from '../lib/sanity';
+import { getCrewData } from "../lib/sanity";
 const crewData = await getCrewData();
 const { general } = crewData;
 ---
@@ -26,14 +26,6 @@ const { general } = crewData;
           />
         </div>
 
-        <!-- Location & Est Badge -->
-        <div class="flex items-center justify-start sm:justify-center lg:justify-start gap-2.5 mb-3 sm:mb-4">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-neutral-200 bg-[#0b1a33] border border-[#17335e] backdrop-blur-md">
-            <span class="w-2 h-2 rounded-full bg-[#00d4ff] animate-pulse"></span>
-            Est. {general.foundedYear} &bull; {general.location}
-          </span>
-        </div>
-
         <!-- Headline & Desktop Logo -->
         <div class="flex items-center justify-start sm:justify-center lg:justify-start gap-5 sm:gap-7 mb-4 sm:mb-5">
           <div class="hidden sm:block shrink-0">
@@ -56,7 +48,10 @@ const { general } = crewData;
         </div>
 
         <p class="text-base sm:text-lg text-neutral-200 max-w-xl leading-relaxed font-normal sm:mx-auto lg:mx-0">
-          Boston’s first Black and Brown-led running community. Built on <span class="text-[#00d4ff] font-bold">all faces, all paces</span> — centering community connectedness across Boston’s neighborhoods.
+          Founded in 2017, PIONEERS Run Crew is Boston's first Black and Brown
+          led running community. Our mission is to make running equitable and
+          accessible to the BIPOC community in Boston. Our goal is to ensure
+          every runner in PIONEERS Run Crew feels heard and seen.
         </p>
       </div>
 
@@ -68,8 +63,18 @@ const { general } = crewData;
             class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-black bg-[#00d4ff] hover:bg-[#38bdf8] rounded-2xl shadow-xl shadow-[#00d4ff]/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-center"
           >
             <span>Weekly Crew Runs</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
             </svg>
           </a>
           <a
@@ -87,7 +92,9 @@ const { general } = crewData;
               <span class="w-2 h-2 rounded-full bg-[#00d4ff]"></span>
               {general.weeklyRunDay}
             </div>
-            <span class="text-xs font-bold text-[#38bdf8]">{general.weeklyRunTime}</span>
+            <span class="text-xs font-bold text-[#38bdf8]">
+              {general.weeklyRunTime}
+            </span>
           </div>
 
           <div class="font-display text-2xl sm:text-3xl text-white uppercase tracking-wide leading-none">
@@ -100,7 +107,12 @@ const { general } = crewData;
 
           <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-neutral-300">
             <span>{general.weeklyRunDistances}</span>
-            <a href="/contact" class="font-bold text-[#00d4ff] hover:underline shrink-0 ml-2">Meetup Info &rarr;</a>
+            <a
+              href="/contact"
+              class="font-bold text-[#00d4ff] hover:underline shrink-0 ml-2"
+            >
+              Meetup Info &rarr;
+            </a>
           </div>
         </div>
       </div>

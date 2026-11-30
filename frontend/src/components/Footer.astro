@@ -1,5 +1,5 @@
 ---
-import { getCrewData } from '../lib/sanity';
+import { getCrewData } from "../lib/sanity";
 const crewData = await getCrewData();
 const { general } = crewData;
 
@@ -34,7 +34,7 @@ const currentYear = new Date().getFullYear();
             <span class="w-1.5 h-1.5 rounded-full bg-[#00d4ff]"></span>
             {general.weeklyRunDay} &bull; {general.weeklyRunTime}
           </span>
-          <span>Boston, MA</span>
+          <span>Dorchester, MA</span>
         </div>
       </div>
 
@@ -44,11 +44,34 @@ const currentYear = new Date().getFullYear();
           Explore
         </h4>
         <ul class="space-y-2.5 text-xs sm:text-sm font-semibold">
-          <li><a href="/events" class="hover:text-[#00d4ff] transition-colors">Events & Weekly Runs</a></li>
-          <li><a href="/about" class="hover:text-[#00d4ff] transition-colors">About & History</a></li>
-          <li><a href="/leadership" class="hover:text-[#00d4ff] transition-colors">Leadership</a></li>
-          <li><a href="/gallery" class="hover:text-[#00d4ff] transition-colors">Photo Gallery</a></li>
-          <li><a href="/give" class="hover:text-[#00d4ff] transition-colors">Give & Support</a></li>
+          <li>
+            <a href="/events" class="hover:text-[#00d4ff] transition-colors">
+              Events & Weekly Runs
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="hover:text-[#00d4ff] transition-colors">
+              About & History
+            </a>
+          </li>
+          <li>
+            <a
+              href="/leadership"
+              class="hover:text-[#00d4ff] transition-colors"
+            >
+              Leadership
+            </a>
+          </li>
+          <li>
+            <a href="/gallery" class="hover:text-[#00d4ff] transition-colors">
+              Photo Gallery
+            </a>
+          </li>
+          <li>
+            <a href="/give" class="hover:text-[#00d4ff] transition-colors">
+              Give & Support
+            </a>
+          </li>
           <li>
             <a
               href={general.storeUrl}
@@ -60,7 +83,11 @@ const currentYear = new Date().getFullYear();
               <span class="text-[10px] text-neutral-500">↗</span>
             </a>
           </li>
-          <li><a href="/contact" class="hover:text-[#00d4ff] transition-colors">Contact Us</a></li>
+          <li>
+            <a href="/contact" class="hover:text-[#00d4ff] transition-colors">
+              Contact Us
+            </a>
+          </li>
         </ul>
       </div>
 
@@ -72,7 +99,10 @@ const currentYear = new Date().getFullYear();
         <div class="space-y-2 text-xs sm:text-sm">
           <p>Reach the crew at:</p>
           <p>
-            <a href={`mailto:${general.contactEmail}`} class="text-[#38bdf8] hover:text-[#00d4ff] transition-colors font-semibold">
+            <a
+              href={`mailto:${general.contactEmail}`}
+              class="text-[#38bdf8] hover:text-[#00d4ff] transition-colors font-semibold"
+            >
               {general.contactEmail}
             </a>
           </p>
@@ -83,8 +113,18 @@ const currentYear = new Date().getFullYear();
             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-[#00d4ff] text-black hover:bg-[#38bdf8] transition-colors"
           >
             <span>Join Wednesday Run</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
             </svg>
           </a>
           <a

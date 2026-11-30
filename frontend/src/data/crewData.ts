@@ -79,7 +79,7 @@ export const crewData = {
     foundedYear: '2017',
     location: 'Dorchester • Boston, MA',
     weeklyRunDay: 'Every Wednesday',
-    weeklyRunTime: '6:30 PM EST',
+    weeklyRunTime: '6:30 PM',
     weeklyRunLocation: 'Dorchester & Boston Neighborhoods (Updates via Heylo)',
     weeklyRunDistances: '1, 3, or 5 Miles • All Paces & Walkers Welcome',
     contactEmail: 'crew@pioneersrc.com',
@@ -314,7 +314,7 @@ export const crewData = {
       date: 'Neighborhood Roots',
       stats: 'Weekly Wednesday Tradition & Dear Summer',
       highlight:
-        'Weekly Wednesday 6:30 PM runs and summer park takeovers establish consistent community spaces across Dorchester, Roxbury, and Greater Boston.',
+        'Weekly Wednesday  runs and summer park takeovers establish consistent community spaces across Dorchester, Roxbury, and Greater Boston.',
       order: 2,
     },
     {
