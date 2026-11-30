@@ -8,7 +8,7 @@ const { general, give } = crewData;
 
 <Layout
   title={`Give & Support — ${general.name}`}
-  description="Support PIONEERS Run Crew via Venmo or tax-deductible donations through our fiscal sponsor, the Dudley Street Neighborhood Initiative (DSNI)."
+  description="Support PIONEERS Run Crew and our annual programming via Zeffy, with tax-deductible donations through our fiscal sponsor, the Dudley Street Neighborhood Initiative (DSNI)."
 >
   <!-- Hero Section -->
   <section class="relative py-14 sm:py-20 bg-black border-b border-neutral-900 overflow-hidden">
@@ -44,12 +44,12 @@ const { general, give } = crewData;
                 d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
               />
             </svg>
-            <span>Make A Tax-Deductible Gift</span>
+            <span>Donate on Zeffy</span>
           </a>
 
-          <div class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-[#0b1a33]/60 border border-[#17335e] text-xs font-bold text-neutral-200">
-            <span class="text-[#00d4ff] uppercase tracking-wider">Venmo:</span>
-            <span class="font-mono text-white">{give.venmoHandle}</span>
+          <div class="flex items-center justify-center sm:justify-start gap-2 text-xs text-neutral-400 font-medium">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#00d4ff]"></span>
+            <span>100% of your gift supports PIONEERS Run Crew (0% platform fees)</span>
           </div>
         </div>
       </div>
@@ -68,12 +68,23 @@ const { general, give } = crewData;
           <div class="pt-6 border-t border-neutral-900 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-6 rounded-2xl bg-[#0b1a33]/40 border border-[#17335e] space-y-2">
               <div class="text-xs font-black uppercase tracking-widest text-[#00d4ff]">
-                Direct Crew Support
+                Zeffy Giving (0% Fees)
               </div>
-              <div class="font-display text-2xl text-white uppercase">Venmo {give.venmoHandle}</div>
+              <div class="font-display text-2xl text-white uppercase">Direct To The Crew</div>
               <p class="text-xs text-neutral-300 leading-relaxed">
-                Supports weekly run hydration, community social gatherings, and day-to-day crew essentials.
+                Supports weekly run hydration, annual programming, community gatherings, and day-to-day crew essentials with zero platform fees.
               </p>
+              <div class="pt-1">
+                <a
+                  href={general.donationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00d4ff] hover:text-white transition-colors"
+                >
+                  <span>Give via Zeffy</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
             </div>
 
             <div class="p-6 rounded-2xl bg-[#0b1a33]/40 border border-[#17335e] space-y-2">

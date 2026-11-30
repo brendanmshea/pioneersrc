@@ -110,12 +110,6 @@ export default defineType({
       initialValue: 'https://26true.com',
     }),
     defineField({
-      name: 'venmoHandle',
-      title: 'Venmo Handle',
-      type: 'string',
-      initialValue: '@runcrew',
-    }),
-    defineField({
       name: 'fiscalSponsorName',
       title: 'Fiscal Sponsor Name',
       type: 'string',
@@ -123,8 +117,9 @@ export default defineType({
     }),
     defineField({
       name: 'donationUrl',
-      title: 'Direct Tax-Deductible Donation URL',
+      title: 'Direct Tax-Deductible Donation URL (Zeffy)',
       type: 'url',
+      initialValue: 'https://www.zeffy.com/en-US/donation-form/support-the-crew-and-our-annual-programming',
     }),
     defineField({
       name: 'googleMapsEmbedUrl',

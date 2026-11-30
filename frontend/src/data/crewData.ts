@@ -89,9 +89,8 @@ export const crewData = {
     instagramUrl: 'https://www.instagram.com/pioneersrc/',
     stravaClubUrl: 'https://www.strava.com',
     twentySixTrueUrl: 'https://26true.com',
-    venmoHandle: '@runcrew',
     fiscalSponsorName: 'Dudley Street Neighborhood Initiative (DSNI)',
-    donationUrl: 'https://www.zeffy.com/en-US/donation-form/support-26true-marathon-and-half-marathon',
+    donationUrl: 'https://www.zeffy.com/en-US/donation-form/support-the-crew-and-our-annual-programming',
     googleMapsEmbedUrl: '',
   },
 
@@ -487,7 +486,6 @@ export const crewData = {
       'PIONEERS Run Crew is committed to keeping weekly programming, community events, and leadership development accessible to everyone in Boston.',
       'Your generosity helps cover community hydration, run-day essentials, Crewzer Cohort programming, and affordable entry fees for signature events like 26.TRUE and our annual celebrations.',
     ],
-    venmoHandle: '@runcrew',
     fiscalSponsorName: 'Dudley Street Neighborhood Initiative (DSNI)',
     fiscalSponsorNote:
       'Tax-deductible contributions are processed through our fiscal sponsor, the Dudley Street Neighborhood Initiative (DSNI).',

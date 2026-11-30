@@ -94,7 +94,6 @@ export async function getCrewData(): Promise<typeof localCrewData> {
               instagramUrl: siteSettings.instagramUrl || localCrewData.general.instagramUrl,
               stravaClubUrl: siteSettings.stravaClubUrl || localCrewData.general.stravaClubUrl,
               twentySixTrueUrl: siteSettings.twentySixTrueUrl || localCrewData.general.twentySixTrueUrl,
-              venmoHandle: siteSettings.venmoHandle || localCrewData.general.venmoHandle,
               fiscalSponsorName: siteSettings.fiscalSponsorName || localCrewData.general.fiscalSponsorName,
               donationUrl: siteSettings.donationUrl || localCrewData.general.donationUrl,
               googleMapsEmbedUrl: siteSettings.googleMapsEmbedUrl || localCrewData.general.googleMapsEmbedUrl,
