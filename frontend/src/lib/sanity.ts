@@ -130,6 +130,8 @@ export async function getCrewData(): Promise<typeof localCrewData> {
                     builder && ev.image
                       ? builder.image(ev.image).width(1200).url()
                       : localMatch?.image,
+                  photographer: ev.photographer || '',
+                  logo: builder && ev.logo ? builder.image(ev.logo).width(600).url() : undefined,
                   featured: Boolean(ev.featured),
                   order: typeof ev.order === 'number' ? ev.order : idx + 1,
                 };

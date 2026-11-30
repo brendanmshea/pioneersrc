@@ -72,6 +72,19 @@ export default defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: 'photographer',
+      title: 'Event Photo Credit (Optional)',
+      type: 'string',
+      description: 'e.g. @chartumi_snaps, @ShotByEK',
+    }),
+    defineField({
+      name: 'logo',
+      title: 'Event Logo Image (Optional)',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Optional event or series logo displayed alongside the event title.',
+    }),
+    defineField({
       name: 'featured',
       title: 'Feature on Events Hero / Homepage',
       type: 'boolean',

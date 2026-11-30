@@ -9,6 +9,8 @@ export interface CrewEvent {
   ctaLabel: string;
   ctaUrl: string;
   image?: string;
+  photographer?: string;
+  logo?: string;
   featured?: boolean;
   order?: number;
 }
